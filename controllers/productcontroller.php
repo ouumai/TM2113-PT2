@@ -17,6 +17,19 @@ class ProductController extends Controller {
         $this->model->create($data);
         $this->index();
     }
+
+    public function edit($id) {
+    $aproduct = $this->model->readById($id);
+ 
+    if (!$aproduct) {
+        exit;
+    }
+ 
+    $this->view("products", [
+        "aproduct" => $aproduct,
+        "products" => $this->model->readAll()
+    ]);
+}
 }
  
 ?>
