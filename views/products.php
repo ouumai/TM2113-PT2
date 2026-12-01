@@ -27,7 +27,8 @@ ob_start();
  
         <hr>
  
-        <form action="" method="post" class="needs-validation" novalidate>
+        <?php $isEditing = false; ?>
+        <form action="<?= BASE_URL ?>productcontroller/save" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
@@ -53,22 +54,17 @@ ob_start();
                 </div>
  
                 <div class="col-md-3">
-                    <label for="product_color" class="form-label">Color <span class="text-danger" aria-hidden="true">*</span></label>
-                    <select name="product_color" id="product_color" class="form-select" required>
-                        <option value="">Select Color</option>
-                        <option value="Natural">Natural</option>
-                        <option value="Black">Black</option>
+                    <label for="condition" class="form-label">Condition <span class="text-danger" aria-hidden="true">*</span></label>
+                    <select name="product_condition" id="condition" class="form-select" required>
+                        <option value="">Select Condition</option>
+                        <option value="New">New</option>
+                        <option value="Used">Used</option>
                     </select>
                 </div>
  
                 <div class="col-md-3">
-                    <label for="product_size" class="form-label">Bag Size <span class="text-danger" aria-hidden="true">*</span></label>
-                    <select name="product_size" id="product_size" class="form-select" required>
-                        <option value="">Select Size</option>
-                        <option value="Small">Small</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Large">Large</option>
-                    </select>
+                    <label for="year" class="form-label">Year <span class="text-danger" aria-hidden="true">*</span></label>
+                    <input name="product_year" id="year" type="number" class="form-control" placeholder="Enter Year" required>
                 </div>
                  
                 <div class="col-md-3">
