@@ -129,8 +129,8 @@ ob_start();
                             <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-warning">
-                                    <i class="bi bi-pencil"></i>
+                                <a href="<?=BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i>
                                 </a>
                                 <button type="button" class="btn btn-sm btn-info text-white">
                                     <i class="bi bi-image"></i>
