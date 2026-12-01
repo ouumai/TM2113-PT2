@@ -27,8 +27,14 @@ ob_start();
  
         <hr>
  
-        <?php $isEditing = isset($aproduct); ?>
+        <?php
+        $isEditing = isset($aproduct);
+        $aproduct = $aproduct ?? [];
+        ?>
         <form action="<?= BASE_URL ?>productcontroller/save" method="post" class="needs-validation" novalidate>
+            <?php if (isset($aproduct)): ?>
+                <input type="hidden" name="original_product_num" value="<?= htmlspecialchars($aproduct['fld_product_num'], ENT_QUOTES, 'UTF-8') ?>">
+            <?php endif; ?>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
@@ -88,8 +94,8 @@ ob_start();
             <hr class="mt-4 mb-3">
              
             <div>
-                <button type="submit" name="create" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>Create
+                <button type="submit" name="<?= $isEditing ? 'update' : 'create' ?>" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i><?= $isEditing ? 'Update' : 'Create' ?>
                 </button>
                 <button type="reset" class="btn btn-secondary">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
