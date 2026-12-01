@@ -110,8 +110,8 @@ ob_start();
         <div class="row align-items-center mb-3">
             <div class="col">
                 <h5 class="mb-0">
-                    <i class="bi bi-table text-primary me-2"></i>
-                    Product List
+                    <i class="bi bi-pencil-square text-primary me-2"></i>
+                    <?php echo isset($aproduct) ? 'Edit Product' : 'Product Form'; ?>
                 </h5>
                 <small class="text-muted">View and manage all products in the inventory</small>
             </div>
