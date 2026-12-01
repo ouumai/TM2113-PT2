@@ -27,29 +27,29 @@ ob_start();
  
         <hr>
  
-        <?php $isEditing = false; ?>
+        <?php $isEditing = isset($aproduct); ?>
         <form action="<?= BASE_URL ?>productcontroller/save" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="" required>
+                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_num'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="" required>
+                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_name'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="" required min="0" step="0.01">
+                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_price'], ENT_QUOTES, 'UTF-8') : '' ?>" required min="0" step="0.01">
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_brand" id="brand" class="form-select" required>
                         <option value="">Select Brand</option>
-                        <option value="Cervelo">Cervelo</option>
-                        <option value="Geometric">Geometric</option>
-                        <option value="Tecc">Tecc</option>
-                        <option value="Nosh">Nosh</option>
+                        <option value="Cervelo" <?= $isEditing && $aproduct['fld_product_brand'] === 'Cervelo' ? 'selected' : '' ?>>Cervelo</option>
+                        <option value="Geometric" <?= $isEditing && $aproduct['fld_product_brand'] === 'Geometric' ? 'selected' : '' ?>>Geometric</option>
+                        <option value="Tecc" <?= $isEditing && $aproduct['fld_product_brand'] === 'Tecc' ? 'selected' : '' ?>>Tecc</option>
+                        <option value="Nosh" <?= $isEditing && $aproduct['fld_product_brand'] === 'Nosh' ? 'selected' : '' ?>>Nosh</option>
                     </select>
                 </div>
  
@@ -57,23 +57,23 @@ ob_start();
                     <label for="condition" class="form-label">Condition <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_condition" id="condition" class="form-select" required>
                         <option value="">Select Condition</option>
-                        <option value="New">New</option>
-                        <option value="Used">Used</option>
+                        <option value="New" <?= $isEditing && $aproduct['fld_product_condition'] === 'New' ? 'selected' : '' ?>>New</option>
+                        <option value="Used" <?= $isEditing && $aproduct['fld_product_condition'] === 'Used' ? 'selected' : '' ?>>Used</option>
                     </select>
                 </div>
  
                 <div class="col-md-3">
                     <label for="year" class="form-label">Year <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_year" id="year" type="number" class="form-control" placeholder="Enter Year" required>
+                    <input name="product_year" id="year" type="number" class="form-control" placeholder="Enter Year" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_year'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
                 </div>
                  
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="" required min="0">
+                    <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_quantity'], ENT_QUOTES, 'UTF-8') : '' ?>" required min="0">
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
-                    <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="">
+                    <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_image'] ?? '', ENT_QUOTES, 'UTF-8') : '' ?>">
                 </div>
             </div>
              
@@ -129,7 +129,7 @@ ob_start();
                             <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                             <td>
-                                <a href="<?=BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
+                                <a href="<?= BASE_URL ?>productcontroller/edit/<?= rawurlencode($product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
                                 <i class="bi bi-pencil"></i>
                                 </a>
                                 <button type="button" class="btn btn-sm btn-info text-white">
