@@ -70,7 +70,7 @@ class ProductModel {
     // UPDATE a record
     public function update($data) 
     {
-        $sql = "UPDATE tbl_products_a123456
+        $sql = "UPDATE tbl_products_a223525
         SET fld_product_num = :new_product_num,
             fld_product_name = :product_name,
             fld_product_price = :product_price,
@@ -111,7 +111,7 @@ class ProductModel {
     // DELETE a record
     public function delete($id) 
     {
-        $sql = "DELETE FROM tbl_products_a123456 WHERE fld_product_num = :product_num";
+        $sql = "DELETE FROM tbl_products_a223525 WHERE fld_product_num = :product_num";
         $stmt = $this->db->prepare($sql);
         $stmt->bindParam(':product_num', $id, PDO::PARAM_STR);
         $result = $stmt->execute();
