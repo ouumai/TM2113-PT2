@@ -44,21 +44,29 @@ ob_start();
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $brands = ['Cervelo', 'Geometric', 'Tecc', 'Nosh'];
+                    $selectedBrand = $aproduct['fld_product_brand'] ?? '';
+                    ?>
                     <select name="product_brand" id="brand" class="form-select" required>
                         <option value="">Select Brand</option>
-                        <option value="Cervelo" <?= $isEditing && $aproduct['fld_product_brand'] === 'Cervelo' ? 'selected' : '' ?>>Cervelo</option>
-                        <option value="Geometric" <?= $isEditing && $aproduct['fld_product_brand'] === 'Geometric' ? 'selected' : '' ?>>Geometric</option>
-                        <option value="Tecc" <?= $isEditing && $aproduct['fld_product_brand'] === 'Tecc' ? 'selected' : '' ?>>Tecc</option>
-                        <option value="Nosh" <?= $isEditing && $aproduct['fld_product_brand'] === 'Nosh' ? 'selected' : '' ?>>Nosh</option>
+                        <?php foreach ($brands as $brand): ?>
+                            <option value="<?= htmlspecialchars($brand, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
  
                 <div class="col-md-3">
                     <label for="condition" class="form-label">Condition <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $conditions = ['New', 'Used'];
+                    $selectedCondition = $aproduct['fld_product_condition'] ?? '';
+                    ?>
                     <select name="product_condition" id="condition" class="form-select" required>
                         <option value="">Select Condition</option>
-                        <option value="New" <?= $isEditing && $aproduct['fld_product_condition'] === 'New' ? 'selected' : '' ?>>New</option>
-                        <option value="Used" <?= $isEditing && $aproduct['fld_product_condition'] === 'Used' ? 'selected' : '' ?>>Used</option>
+                        <?php foreach ($conditions as $condition): ?>
+                            <option value="<?= htmlspecialchars($condition, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedCondition === $condition ? 'selected' : '' ?>><?= htmlspecialchars($condition, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
  
