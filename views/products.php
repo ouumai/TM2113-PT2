@@ -31,7 +31,8 @@ ob_start();
         $isEditing = isset($aproduct);
         $aproduct = $aproduct ?? [];
         ?>
-            <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>            <?php if ($isEditing): ?>
+        <form action="<?= BASE_URL ?>productcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+            <?php if ($isEditing): ?>
             <input type="hidden" name="original_product_num" value="<?= htmlspecialchars((string)($aproduct['fld_product_num'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
             <div class="row g-3">

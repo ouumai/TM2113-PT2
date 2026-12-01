@@ -47,7 +47,7 @@ ob_start();
         </a>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <a href="customers.php" class="card h-100 border-0 shadow-sm text-decoration-none text-dark">
+        <a href="<?= BASE_URL ?>customercontroller/index" class="card h-100 border-0 shadow-sm text-decoration-none text-dark">
             <div class="card-body d-flex align-items-center gap-3 p-4">
                 <span class="rounded-4 bg-primary bg-opacity-10 text-primary p-3"><i class="bi bi-people fs-4"></i></span>
                 <span><span class="d-block fw-semibold">Customers</span><small class="text-muted">Customer directory</small></span>
@@ -55,7 +55,7 @@ ob_start();
         </a>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <a href="staffs.php" class="card h-100 border-0 shadow-sm text-decoration-none text-dark">
+        <a href="<?= BASE_URL ?>staffcontroller/index" class="card h-100 border-0 shadow-sm text-decoration-none text-dark">
             <div class="card-body d-flex align-items-center gap-3 p-4">
                 <span class="rounded-4 bg-info bg-opacity-10 text-info p-3"><i class="bi bi-person-badge fs-4"></i></span>
                 <span><span class="d-block fw-semibold">Staff</span><small class="text-muted">Meet the team</small></span>
