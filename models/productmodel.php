@@ -59,7 +59,7 @@ class ProductModel {
     // READ a single record by ID
     public function readById($id) 
     {
-        $sql = "SELECT * FROM tbl_products_a123456 WHERE fld_product_num = :product_num";
+        $sql = "SELECT * FROM tbl_products_a223525 WHERE fld_product_num = :product_num";
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':product_num', $id, PDO::PARAM_STR);
         $stmt->execute();
