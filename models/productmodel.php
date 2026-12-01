@@ -12,7 +12,7 @@ class ProductModel {
     //READ all records
     public function readAll() 
     {
-    $sql = "SELECT * FROM tbl_products_a123456 ORDER BY fld_product_num ASC";
+    $sql = "SELECT * FROM tbl_products_a223525 ORDER BY fld_product_num ASC";
     $stmt = $this->db->prepare($sql);
     $stmt->execute();
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -22,7 +22,7 @@ class ProductModel {
     // CREATE a new record
     public function create($data) 
     {
-        $sql = "INSERT INTO tbl_products_a123456
+        $sql = "INSERT INTO tbl_products_a223525
                 (fld_product_num, fld_product_name, fld_product_price,
                 fld_product_brand, fld_product_condition, fld_product_year,
                 fld_product_quantity, fld_product_image)
