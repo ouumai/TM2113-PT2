@@ -61,11 +61,11 @@ class OrderModel {
     public function delete($id) {
         $this->db->beginTransaction();
         try {
-            $details = $this->db->prepare("DELETE FROM tbl_orders_details_a123456 WHERE fld_order_num = :order_num");
+            $details = $this->db->prepare("DELETE FROM tbl_orders_details_a223525 WHERE fld_order_num = :order_num");
             $details->bindValue(':order_num', $id, PDO::PARAM_INT);
             $details->execute();
  
-            $order = $this->db->prepare("DELETE FROM tbl_orders_a123456 WHERE fld_order_num = :order_num");
+            $order = $this->db->prepare("DELETE FROM tbl_orders_a2235256 WHERE fld_order_num = :order_num");
             $order->bindValue(':order_num', $id, PDO::PARAM_INT);
             $result = $order->execute();
  
