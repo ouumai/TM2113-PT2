@@ -66,7 +66,7 @@ ob_start();
                     <label for="product_color" class="form-label">Color <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
                     $colors = ['Natural', 'Black'];
-                    $selectedColor = $aproduct['fld_product_condition'] ?? '';
+                    $selectedColor = $aproduct['fld_product_color'] ?? '';
                     ?>
                     <select name="product_color" id="product_color" class="form-select" required>
                         <option value="">Select Color</option>
@@ -80,8 +80,7 @@ ob_start();
                     <label for="product_size" class="form-label">Bag Size <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
                     $sizes = ['Small', 'Medium', 'Large'];
-                    $storedSizeCode = (int) ($aproduct['fld_product_year'] ?? 0);
-                    $selectedSize = [1 => 'Small', 2 => 'Medium', 3 => 'Large'][$storedSizeCode] ?? '';
+                    $selectedSize = $aproduct['fld_product_bag_size'] ?? '';
                     ?>
                     <select name="product_size" id="product_size" class="form-select" required>
                         <option value="">Select Size</option>

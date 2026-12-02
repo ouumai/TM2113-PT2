@@ -24,11 +24,11 @@ class ProductModel {
     {
         $sql = "INSERT INTO tbl_products_a223525
                 (fld_product_num, fld_product_name, fld_product_price,
-                fld_product_brand, fld_product_condition, fld_product_year,
+                fld_product_brand, fld_product_color, fld_product_bag_size,
                 fld_product_quantity, fld_product_image)
                 VALUES
                 (:product_num, :product_name, :product_price,
-                :product_brand, :product_condition, :product_year,
+                :product_brand, :product_color, :product_size,
                 :product_quantity, :product_image)";
     
         $stmt = $this->db->prepare($sql);
@@ -37,9 +37,8 @@ class ProductModel {
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
         $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_color'] ?? $data['product_condition'] ?? '';
-        $productSizes = ['Small' => 1, 'Medium' => 2, 'Large' => 3];
-        $product_year      = $productSizes[$data['product_size'] ?? ''] ?? ($data['product_year'] ?? 0);
+        $product_color     = $data['product_color'] ?? '';
+        $product_size      = $data['product_size'] ?? '';
         $product_quantity  = $data['product_quantity'];
         $product_image     = $data['product_image'] ?? '';
     
@@ -47,8 +46,8 @@ class ProductModel {
         $stmt->bindValue(':product_name',      $product_name,      PDO::PARAM_STR);
         $stmt->bindValue(':product_price',     $product_price);
         $stmt->bindValue(':product_brand',     $product_brand,     PDO::PARAM_STR);
-        $stmt->bindValue(':product_condition', $product_condition, PDO::PARAM_STR);
-        $stmt->bindValue(':product_year',      $product_year,      PDO::PARAM_INT);
+        $stmt->bindValue(':product_color', $product_color, PDO::PARAM_STR);
+        $stmt->bindValue(':product_size',  $product_size,  PDO::PARAM_STR);
         $stmt->bindValue(':product_quantity',  $product_quantity,  PDO::PARAM_INT);
         $stmt->bindValue(':product_image',     $product_image,     PDO::PARAM_STR);
     
@@ -76,8 +75,8 @@ class ProductModel {
             fld_product_name = :product_name,
             fld_product_price = :product_price,
             fld_product_brand = :product_brand,
-            fld_product_condition = :product_condition,
-            fld_product_year = :product_year,
+            fld_product_color = :product_color,
+            fld_product_bag_size = :product_size,
             fld_product_quantity = :product_quantity,
             fld_product_image = :product_image
         WHERE fld_product_num = :original_product_num";
@@ -89,9 +88,8 @@ class ProductModel {
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
         $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_color'] ?? $data['product_condition'] ?? '';
-        $productSizes = ['Small' => 1, 'Medium' => 2, 'Large' => 3];
-        $product_year      = $productSizes[$data['product_size'] ?? ''] ?? ($data['product_year'] ?? 0);
+        $product_color     = $data['product_color'] ?? '';
+        $product_size      = $data['product_size'] ?? '';
         $product_quantity  = $data['product_quantity'];
         $product_image     = $data['product_image'] ?? '';
     
@@ -100,8 +98,8 @@ class ProductModel {
         $stmt->bindValue(':product_name',      $product_name,      PDO::PARAM_STR);
         $stmt->bindValue(':product_price',     $product_price);
         $stmt->bindValue(':product_brand',     $product_brand,     PDO::PARAM_STR);
-        $stmt->bindValue(':product_condition', $product_condition, PDO::PARAM_STR);
-        $stmt->bindValue(':product_year',      $product_year,      PDO::PARAM_INT);
+        $stmt->bindValue(':product_color', $product_color, PDO::PARAM_STR);
+        $stmt->bindValue(':product_size',  $product_size,  PDO::PARAM_STR);
         $stmt->bindValue(':product_quantity',  $product_quantity,  PDO::PARAM_INT);
         $stmt->bindValue(':product_image',     $product_image,     PDO::PARAM_STR);
     
