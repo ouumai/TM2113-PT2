@@ -57,7 +57,7 @@ $order = $order ?? [];
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="mb-0"><i class="bi bi-table text-primary me-2"></i>Products in Order</h5>
-            <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-success"><i class="bi bi-receipt me-1"></i>View Invoice</a>
+            <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= rawurlencode($order['fld_order_num']) ?>" class="btn btn-success"><i class="bi bi-receipt me-1"></i>View Invoice</a>
         </div>
         <hr>
         <div class="table-responsive">
