@@ -22,7 +22,7 @@
               </a>
             </li>
             <li class="nav-item mb-3">
-              <a href="products.php" class="nav-link text-white">
+              <a href="<?= BASE_URL ?>productcontroller/index" class="nav-link text-white">
                 <i class="bi bi-bag-fill me-2"></i>
                 Products
               </a>
