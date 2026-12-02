@@ -12,6 +12,8 @@ class OrderDetailController extends Controller {
     }
  
     public function index($orderNum = null) {
+        if (session_status() === PHP_SESSION_NONE) session_start();
+
         if ($orderNum === null || $orderNum === '') {
             exit;
         }
@@ -32,9 +34,16 @@ class OrderDetailController extends Controller {
         if (session_status() === PHP_SESSION_NONE) session_start();
  
         $data = $_POST;
+        $orderNum = $data['order_num'] ?? $_SESSION['current_order_num'] ?? null;
+        if ($orderNum === null || $orderNum === '') {
+            http_response_code(400);
+            exit('Order number is required.');
+        }
+
+        $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->create($data);
  
-        $this->index($_SESSION['current_order_num']);
+        $this->index($orderNum);
     }
  
     public function edit($id) {
@@ -55,9 +64,16 @@ class OrderDetailController extends Controller {
         if (session_status() === PHP_SESSION_NONE) session_start();
  
         $data = $_POST;
+        $orderNum = $data['order_num'] ?? $_SESSION['current_order_num'] ?? null;
+        if ($orderNum === null || $orderNum === '') {
+            http_response_code(400);
+            exit('Order number is required.');
+        }
+
+        $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->update($data);
  
-        $this->index($_SESSION['current_order_num']);
+        $this->index($orderNum);
     }
  
     public function delete($id) {
@@ -67,9 +83,11 @@ class OrderDetailController extends Controller {
         if (!$detail) {
             exit;
         }
+        $orderNum = $detail['fld_order_num'];
+        $_SESSION['current_order_num'] = $orderNum;
         $this->detailModel->delete($id);
  
-        $this->index($_SESSION['current_order_num']);
+        $this->index($orderNum);
     }
 }
  
