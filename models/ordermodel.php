@@ -10,9 +10,9 @@ class OrderModel {
  
     public function readAll() {
         $sql = "SELECT o.*, c.fld_customer_name, s.fld_staff_name
-                FROM tbl_orders_a123456 o
-                LEFT JOIN tbl_customers_a123456 c ON c.fld_customer_num = o.fld_customer_num
-                LEFT JOIN tbl_staffs_a123456 s ON s.fld_staff_num = o.fld_staff_num
+                FROM tbl_orders_a223525 o
+                LEFT JOIN tbl_customers_a223525 c ON c.fld_customer_num = o.fld_customer_num
+                LEFT JOIN tbl_staffs_a223525 s ON s.fld_staff_num = o.fld_staff_num
                 ORDER BY o.fld_order_num DESC";
         $stmt = $this->db->prepare($sql);
         $stmt->execute();
@@ -22,9 +22,9 @@ class OrderModel {
     public function readById($id) {
         $sql = "SELECT o.*, c.fld_customer_name, c.fld_customer_phone,
                        s.fld_staff_name, s.fld_staff_email
-                FROM tbl_orders_a123456 o
-                LEFT JOIN tbl_customers_a123456 c ON c.fld_customer_num = o.fld_customer_num
-                LEFT JOIN tbl_staffs_a123456 s ON s.fld_staff_num = o.fld_staff_num
+                FROM tbl_orders_a223525 o
+                LEFT JOIN tbl_customers_a223525 c ON c.fld_customer_num = o.fld_customer_num
+                LEFT JOIN tbl_staffs_a223525 s ON s.fld_staff_num = o.fld_staff_num
                 WHERE o.fld_order_num = :order_num";
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':order_num', $id, PDO::PARAM_INT);
@@ -33,7 +33,7 @@ class OrderModel {
     }
  
     public function create($data) {
-        $sql = "INSERT INTO tbl_orders_a123456
+        $sql = "INSERT INTO tbl_orders_a223525
                 (fld_order_date, fld_staff_num, fld_customer_num)
                 VALUES (:order_date, :staff_num, :customer_num)";
         $stmt = $this->db->prepare($sql);
@@ -45,7 +45,7 @@ class OrderModel {
     }
  
     public function update($data) {
-        $sql = "UPDATE tbl_orders_a123456
+        $sql = "UPDATE tbl_orders_a223525
                 SET fld_order_date = :order_date,
                     fld_staff_num = :staff_num,
                     fld_customer_num = :customer_num
