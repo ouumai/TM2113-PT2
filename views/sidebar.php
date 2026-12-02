@@ -40,7 +40,7 @@
               </a>
             </li>
             <li class="nav-item mb-3">
-              <a href="orders.php" class="nav-link text-white">
+              <a href="<?= BASE_URL ?>ordercontroller/index" class="nav-link text-white">
                 <i class="bi bi-receipt me-2"></i>
                 Orders
               </a>
