@@ -63,22 +63,32 @@ ob_start();
                 </div>
  
                 <div class="col-md-3">
-                    <label for="condition" class="form-label">Condition <span class="text-danger" aria-hidden="true">*</span></label>
+                    <label for="product_color" class="form-label">Color <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php
-                    $conditions = ['New', 'Used'];
-                    $selectedCondition = $aproduct['fld_product_condition'] ?? '';
+                    $colors = ['Natural', 'Black'];
+                    $selectedColor = $aproduct['fld_product_condition'] ?? '';
                     ?>
-                    <select name="product_condition" id="condition" class="form-select" required>
-                        <option value="">Select Condition</option>
-                        <?php foreach ($conditions as $condition): ?>
-                            <option value="<?= htmlspecialchars($condition, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedCondition === $condition ? 'selected' : '' ?>><?= htmlspecialchars($condition, ENT_QUOTES, 'UTF-8') ?></option>
+                    <select name="product_color" id="product_color" class="form-select" required>
+                        <option value="">Select Color</option>
+                        <?php foreach ($colors as $color): ?>
+                            <option value="<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedColor === $color ? 'selected' : '' ?>><?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
  
                 <div class="col-md-3">
-                    <label for="year" class="form-label">Year <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_year" id="year" type="number" class="form-control" placeholder="Enter Year" value="<?= $isEditing ? htmlspecialchars($aproduct['fld_product_year'], ENT_QUOTES, 'UTF-8') : '' ?>" required>
+                    <label for="product_size" class="form-label">Bag Size <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $sizes = ['Small', 'Medium', 'Large'];
+                    $storedSizeCode = (int) ($aproduct['fld_product_year'] ?? 0);
+                    $selectedSize = [1 => 'Small', 2 => 'Medium', 3 => 'Large'][$storedSizeCode] ?? '';
+                    ?>
+                    <select name="product_size" id="product_size" class="form-select" required>
+                        <option value="">Select Size</option>
+                        <?php foreach ($sizes as $size): ?>
+                            <option value="<?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?>" <?= $selectedSize === $size ? 'selected' : '' ?>><?= htmlspecialchars($size, ENT_QUOTES, 'UTF-8') ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                  
                 <div class="col-md-3">

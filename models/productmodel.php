@@ -37,8 +37,9 @@ class ProductModel {
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
         $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_condition'];
-        $product_year      = $data['product_year'];
+        $product_condition = $data['product_color'] ?? $data['product_condition'] ?? '';
+        $productSizes = ['Small' => 1, 'Medium' => 2, 'Large' => 3];
+        $product_year      = $productSizes[$data['product_size'] ?? ''] ?? ($data['product_year'] ?? 0);
         $product_quantity  = $data['product_quantity'];
         $product_image     = $data['product_image'] ?? '';
     
@@ -88,8 +89,9 @@ class ProductModel {
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
         $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_condition'];
-        $product_year      = $data['product_year'];
+        $product_condition = $data['product_color'] ?? $data['product_condition'] ?? '';
+        $productSizes = ['Small' => 1, 'Medium' => 2, 'Large' => 3];
+        $product_year      = $productSizes[$data['product_size'] ?? ''] ?? ($data['product_year'] ?? 0);
         $product_quantity  = $data['product_quantity'];
         $product_image     = $data['product_image'] ?? '';
     
