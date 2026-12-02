@@ -6,7 +6,7 @@ class OrderDetailController extends Controller {
     private $productModel;
  
     public function __construct() {
-        $this->detailModel  = $this->model("orderdetailmodel");
+        $this->detailModel  = $this->model("orderdetailsmodel");
         $this->orderModel   = $this->model("ordermodel");
         $this->productModel = $this->model("productmodel");
     }

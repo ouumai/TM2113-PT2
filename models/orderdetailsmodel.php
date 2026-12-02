@@ -1,6 +1,6 @@
 <?php
  
-class OrderDetailModel {
+class OrderDetailsModel {
     private $db;
  
     public function __construct() {
