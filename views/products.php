@@ -137,6 +137,16 @@ ob_start();
                 <tbody>
                 <?php if (!empty($products)): ?>
                     <?php foreach ($products as $product): ?>
+                        <?php
+                        $imageName = basename((string) ($product['fld_product_image'] ?? ''));
+                        $imagePath = __DIR__ . '/../images/' . $imageName;
+                        if ($imageName !== '' && !is_file($imagePath)) {
+                            $jpgFallback = pathinfo($imageName, PATHINFO_FILENAME) . '.jpg';
+                            if (is_file(__DIR__ . '/../images/' . $jpgFallback)) {
+                                $imageName = $jpgFallback;
+                            }
+                        }
+                        ?>
                         <tr>
                             <td><?php echo htmlspecialchars($product['fld_product_num']); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_name']); ?></td>
@@ -146,9 +156,15 @@ ob_start();
                                 <a href="<?=BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>" target="_blank" class="btn btn-sm btn-info text-white">
-                                    <i class="bi bi-image"></i>
-                                </a>
+                                <?php if ($imageName !== '' && is_file(__DIR__ . '/../images/' . $imageName)): ?>
+                                    <a href="<?= BASE_URL ?>images/<?= rawurlencode($imageName) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-info text-white" title="View product image">
+                                        <i class="bi bi-image"></i>
+                                    </a>
+                                <?php else: ?>
+                                    <button type="button" class="btn btn-sm btn-info text-white" disabled title="Image not found">
+                                        <i class="bi bi-image"></i>
+                                    </button>
+                                <?php endif; ?>
                                 <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                     <i class="bi bi-trash"></i>
                                 </a>
