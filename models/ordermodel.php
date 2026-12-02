@@ -65,7 +65,7 @@ class OrderModel {
             $details->bindValue(':order_num', $id, PDO::PARAM_INT);
             $details->execute();
  
-            $order = $this->db->prepare("DELETE FROM tbl_orders_a2235256 WHERE fld_order_num = :order_num");
+            $order = $this->db->prepare("DELETE FROM tbl_orders_a223525 WHERE fld_order_num = :order_num");
             $order->bindValue(':order_num', $id, PDO::PARAM_INT);
             $result = $order->execute();
  
