@@ -21,7 +21,7 @@ ob_start();
         </div>
         <hr>
  
-        <form action="<?= BASE_URL ?>ordercontroller/<?= isset($aorder) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>index.php?url=ordercontroller/<?= isset($aorder) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-4">
                     <label for="order_date" class="form-label">Order Date <span class="text-danger" aria-hidden="true">*</span></label>
@@ -77,10 +77,10 @@ ob_start();
                                 <td><?= htmlspecialchars($order['fld_staff_name'] ?? $order['fld_staff_num']) ?></td>
                                 <td><?= htmlspecialchars($order['fld_customer_name'] ?? $order['fld_customer_num']) ?></td>
                                 <td>
-                                    <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-info text-white" title="Order details"><i class="bi bi-list"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= rawurlencode($order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/edit/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-warning" title="Edit order"><i class="bi bi-pencil"></i></a>
-                                    <a href="<?= BASE_URL ?>ordercontroller/delete/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-sm btn-danger" title="Delete order" onclick="return confirm('Are you sure to delete this order?');"><i class="bi bi-trash"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=orderdetailcontroller/index/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-sm btn-info text-white" title="Order details"><i class="bi bi-list"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=ordercontroller/invoice/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-sm btn-success" title="View invoice"><i class="bi bi-receipt"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=ordercontroller/edit/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-sm btn-warning" title="Edit order"><i class="bi bi-pencil"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=ordercontroller/delete/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-sm btn-danger" title="Delete order" onclick="return confirm('Are you sure to delete this order?');"><i class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

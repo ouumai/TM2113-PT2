@@ -23,7 +23,7 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
             <div class="col-auto"><span class="badge bg-primary">* Required fields</span></div>
         </div>
         <hr>
-        <form action="<?= BASE_URL ?>customercontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>index.php?url=customercontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
                 <input type="hidden" name="original_customer_num" value="<?= $escape($customer['fld_customer_num'] ?? '') ?>">
             <?php endif; ?>
@@ -81,8 +81,8 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                             <td><?= $escape($row['fld_customer_phone'] ?? '') ?></td>
                             <td><?= $escape($row['fld_customer_register_date'] ?? '') ?></td>
                             <td>
-                                <a href="<?= BASE_URL ?>customercontroller/edit/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit customer"><i class="bi bi-pencil"></i></a>
-                                <a href="<?= BASE_URL ?>customercontroller/delete/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete customer" onclick="return confirm('Delete this customer?')"><i class="bi bi-trash"></i></a>
+                                <a href="<?= BASE_URL ?>index.php?url=customercontroller/edit/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit customer"><i class="bi bi-pencil"></i></a>
+                                <a href="<?= BASE_URL ?>index.php?url=customercontroller/delete/<?= rawurlencode((string)$row['fld_customer_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete customer" onclick="return confirm('Delete this customer?')"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                     <?php endforeach; else: ?>

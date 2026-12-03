@@ -69,7 +69,7 @@ ob_start();
                 <tfoot><tr><th colspan="4" class="text-end">Grand Total</th><th class="text-end">$<?= number_format($grandTotal, 2) ?></th></tr></tfoot>
             </table>
         </div>
-        <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= rawurlencode((string) ($order['fld_order_num'] ?? '')) ?>" class="btn btn-secondary invoice-actions"><i class="bi bi-arrow-left me-1"></i>Back to Details</a>
+        <a href="<?= BASE_URL ?>index.php?url=orderdetailcontroller/index/<?= rawurlencode((string) ($order['fld_order_num'] ?? '')) ?>" class="btn btn-secondary invoice-actions"><i class="bi bi-arrow-left me-1"></i>Back to Details</a>
     </div>
 </div>
 

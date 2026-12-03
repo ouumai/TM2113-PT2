@@ -31,7 +31,7 @@ ob_start();
         $isEditing = isset($aproduct);
         $aproduct = $aproduct ?? [];
         ?>
-        <form action="<?= BASE_URL ?>productcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>index.php?url=productcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
             <input type="hidden" name="original_product_num" value="<?= htmlspecialchars((string)($aproduct['fld_product_num'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
             <?php endif; ?>
@@ -162,7 +162,7 @@ ob_start();
                             <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                             <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                             <td>
-                                <a href="<?=BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
+                                <a href="<?= BASE_URL ?>index.php?url=productcontroller/edit/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <?php if ($imageName !== '' && is_file(__DIR__ . '/../images/' . $imageName)): ?>
@@ -174,7 +174,7 @@ ob_start();
                                         <i class="bi bi-image"></i>
                                     </button>
                                 <?php endif; ?>
-                                <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
+                                <a href="<?= BASE_URL ?>index.php?url=productcontroller/delete/<?= rawurlencode((string) $product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </td>

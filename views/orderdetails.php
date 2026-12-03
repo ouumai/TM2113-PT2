@@ -24,7 +24,7 @@ $order = $order ?? [];
     <div class="card-body">
         <h5 class="mb-3"><i class="bi bi-cart-plus text-primary me-2"></i><?= isset($adetail) ? 'Edit Product' : 'Add Product' ?></h5>
         <hr>
-        <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>index.php?url=orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <input type="hidden" name="order_num" value="<?= htmlspecialchars($order['fld_order_num']) ?>">
             <div class="row g-3">
                 <div class="col-md-8">
@@ -44,7 +44,7 @@ $order = $order ?? [];
             <hr class="mt-4 mb-3">
             <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i><?= isset($adetail) ? 'Update Detail' : 'Add Product' ?></button>
             <?php if (isset($adetail)): ?>
-                <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-secondary">Cancel</a>
+                <a href="<?= BASE_URL ?>index.php?url=orderdetailcontroller/index/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-secondary">Cancel</a>
             <?php endif; ?>
             <?php if (isset($adetail)): ?>
                 <input type="hidden" name="detail_num" value="<?= htmlspecialchars($adetail['fld_order_detail_num']) ?>">
@@ -57,7 +57,7 @@ $order = $order ?? [];
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="mb-0"><i class="bi bi-table text-primary me-2"></i>Products in Order</h5>
-            <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= rawurlencode($order['fld_order_num']) ?>" class="btn btn-success"><i class="bi bi-receipt me-1"></i>View Invoice</a>
+            <a href="<?= BASE_URL ?>index.php?url=ordercontroller/invoice/<?= rawurlencode((string) $order['fld_order_num']) ?>" class="btn btn-success"><i class="bi bi-receipt me-1"></i>View Invoice</a>
         </div>
         <hr>
         <div class="table-responsive">
@@ -74,8 +74,8 @@ $order = $order ?? [];
                                 <td><?= htmlspecialchars($detail['fld_order_detail_quantity']) ?></td>
                                 <td>$<?= number_format($lineTotal, 2) ?></td>
                                 <td>
-                                    <a href="<?= BASE_URL ?>orderdetailcontroller/edit/<?= rawurlencode($detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
-                                    <a href="<?= BASE_URL ?>orderdetailcontroller/delete/<?= rawurlencode($detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Remove this product from the order?');"><i class="bi bi-trash"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=orderdetailcontroller/edit/<?= rawurlencode((string) $detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                                    <a href="<?= BASE_URL ?>index.php?url=orderdetailcontroller/delete/<?= rawurlencode((string) $detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Remove this product from the order?');"><i class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -86,7 +86,7 @@ $order = $order ?? [];
                 <tfoot><tr><th colspan="3" class="text-end">Grand Total</th><th>$<?= number_format($grandTotal, 2) ?></th><th></th></tr></tfoot>
             </table>
         </div>
-        <a href="<?= BASE_URL ?>ordercontroller/index" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Orders</a>
+        <a href="<?= BASE_URL ?>index.php?url=ordercontroller/index" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Orders</a>
     </div>
 </div>
  

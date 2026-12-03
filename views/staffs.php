@@ -23,7 +23,7 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
             <div class="col-auto"><span class="badge bg-primary">* Required fields</span></div>
         </div>
         <hr>
-        <form action="<?= BASE_URL ?>staffcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>index.php?url=staffcontroller/<?= $isEditing ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <?php if ($isEditing): ?>
                 <input type="hidden" name="original_staff_num" value="<?= $escape($staff['fld_staff_num'] ?? '') ?>">
             <?php endif; ?>
@@ -70,8 +70,8 @@ $escape = static fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOT
                             <td><?= $escape($row['fld_staff_phone'] ?? '') ?></td>
                             <td><?= $escape($row['fld_staff_email'] ?? '') ?></td>
                             <td>
-                                <a href="<?= BASE_URL ?>staffcontroller/edit/<?= rawurlencode((string)$row['fld_staff_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit staff member"><i class="bi bi-pencil"></i></a>
-                                <a href="<?= BASE_URL ?>staffcontroller/delete/<?= rawurlencode((string)$row['fld_staff_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete staff member" onclick="return confirm('Delete this staff member?')"><i class="bi bi-trash"></i></a>
+                                <a href="<?= BASE_URL ?>index.php?url=staffcontroller/edit/<?= rawurlencode((string)$row['fld_staff_num']) ?>" class="btn btn-sm btn-warning" aria-label="Edit staff member"><i class="bi bi-pencil"></i></a>
+                                <a href="<?= BASE_URL ?>index.php?url=staffcontroller/delete/<?= rawurlencode((string)$row['fld_staff_num']) ?>" class="btn btn-sm btn-danger" aria-label="Delete staff member" onclick="return confirm('Delete this staff member?')"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                     <?php endforeach; else: ?>
